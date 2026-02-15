@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ocean DNA Identifier</title>
+    <style>
+      /* This CSS is from your original index.html file */
+      body {
+        margin: 0;
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: linear-gradient(135deg, #0096c7, #00b4d8, #023e8a);
+        background-size: 400% 400%;
+        animation: gradientShift 12s ease infinite;
+        font-family: "Poppins", sans-serif;
+        color: #fff;
+        overflow: hidden;
+      }
+
+      @keyframes gradientShift {
+        0% {
+          background-position: 0% 50%;
+        }
+        50% {
+          background-position: 100% 50%;
+        }
+        100% {
+          background-position: 0% 50%;
+        }
+      }
+
+      /* Main Container */
+      .container {
+        text-align: center;
+        background: rgba(255, 255, 255, 0.15);
+        padding: 2rem;
+        border-radius: 15px;
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+        width: 400px;
+        z-index: 2;
+        position: relative;
+      }
+
+      h1 {
+        margin-bottom: 0.5rem;
+        font-size: 1.8rem;
+      }
+
+      p {
+        font-size: 0.95rem;
+        margin-bottom: 1rem;
+      }
+
+      input {
+        padding: 0.6rem;
+        border-radius: 10px;
+        border: none;
+        outline: none;
+        font-size: 1rem;
+        text-align: center;
+        width: 160px;
+      }
+
+      button {
+        padding: 0.6rem 1rem;
+        margin: 0.5rem;
+        border: none;
+        border-radius: 10px;
+        background: #0077b6;
+        color: white;
+        font-weight: 600;
+        cursor: pointer;
+        transition: background 0.3s;
+      }
+
+      button:hover {
+        background: #023e8a;
+      }
+
+      .results {
+        margin-top: 1.5rem;
+        background: rgba(255, 255, 255, 0.2);
+        padding: 1rem;
+        border-radius: 10px;
+        text-align: left;
+        white-space: pre-line;
+        font-size: 0.9rem;
+        min-height: 150px; /* Adjusted min-height to fit all details */
+      }
+
+      /* Waves */
+      .ocean {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        height: 120px;
+        overflow: hidden;
+        z-index: 1;
+      }
+
+      .wave {
+        background: rgba(255, 255, 255, 0.3);
+        border-radius: 1000% 1000% 0 0;
+        position: absolute;
+        width: 200%;
+        height: 100%;
+        animation: wave 8s linear infinite;
+        bottom: 0;
+      }
+
+      .wave:nth-child(2) {
+        background: rgba(255, 255, 255, 0.5);
+        animation: wave 12s linear infinite;
+        bottom: 10px;
+      }
+
+      @keyframes wave {
+        0% {
+          transform: translateX(0);
+        }
+        100% {
+          transform: translateX(-50%);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h1>Ocean DNA Identifier</h1>
+      <p>Enter DNA Sequence (5 letters):</p>
+      <input type="text" id="dnaInput" maxlength="5" placeholder="e.g. CACGT" />
+      <br />
+      <button onclick="identify()">Identify</button>
+      <button onclick="searchByFile()">Search by File</button>
+
+      <div class="results" id="output">
+        <!-- Results will appear here -->
+      </div>
+    </div>
+
+    <!-- Waves -->
+    <div class="ocean">
+      <div class="wave"></div>
+      <div class="wave"></div>
+    </div>
+
+    <script>
+      // The organism data, originally from your Python backend
+      const organisms = [
+        {
+          "Species Name": "Clownfish",
+          "Scientific Name": "Amphiprion ocellaris",
+          "Local Name": "Nemo",
+          "DNA Seq": "ATGCC",
+          "Evolution History": "Reef fish, symbiosis with anemones",
+          "Special Feature": "Bright colors, immunity to anemone sting",
+        },
+        {
+          "Species Name": "Blue Whale",
+          "Scientific Name": "Balaenoptera musculus",
+          "Local Name": "Whale",
+          "DNA Seq": "GGTAC",
+          "Evolution History": "Evolved from land mammals",
+          "Special Feature": "Largest animal, long-distance migration",
+        },
+        {
+          "Species Name": "Great White Shark",
+          "Scientific Name": "Carcharodon carcharias",
+          "Local Name": "Shark",
+          "DNA Seq": "TCGAA",
+          "Evolution History": "Ancient predatory fish",
+          "Special Feature": "Acute sense of smell, apex predator",
+        },
+        {
+          "Species Name": "Giant Squid",
+          "Scientific Name": "Architeuthis dux",
+          "Local Name": "Deep squid",
+          "DNA Seq": "CACGT",
+          "Evolution History": "Deep-sea cephalopod evolution",
+          "Special Feature": "Huge size, deep-sea hunting",
+        },
+        {
+          "Species Name": "Seahorse",
+          "Scientific Name": "Hippocampus kuda",
+          "Local Name": "Kuda",
+          "DNA Seq": "AGTCC",
+          "Evolution History": "Evolved for upright swimming",
+          "Special Feature": "Male pregnancy, camouflaging tail",
+        },
+        {
+          "Species Name": "Electric Eel",
+          "Scientific Name": "Electrophorus electricus",
+          "Local Name": "Eel",
+          "DNA Seq": "CTGTA",
+          "Evolution History": "Freshwater predatory fish",
+          "Special Feature": "Can generate electricity",
+        },
+        {
+          "Species Name": "Manta Ray",
+          "Scientific Name": "Manta birostris",
+          "Local Name": "Ray",
+          "DNA Seq": "GACCT",
+          "Evolution History": "Cartilaginous fish evolution",
+          "Special Feature": "Huge wingspan, filter-feeder",
+        },
+        {
+          "Species Name": "Octopus",
+          "Scientific Name": "Octopus vulgaris",
+          "Local Name": "Common octopus",
+          "DNA Seq": "TATGC",
+          "Evolution History": "Highly intelligent mollusk",
+          "Special Feature": "Camouflage, problem-solving skills",
+        },
+        {
+          "Species Name": "Coral",
+          "Scientific Name": "Acropora millepora",
+          "Local Name": "Coral",
+          "DNA Seq": "AGGTA",
+          "Evolution History": "Colonial cnidarian",
+          "Special Feature": "Reef building, symbiosis with algae",
+        },
+        {
+          "Species Name": "Starfish",
+          "Scientific Name": "Asterias rubens",
+          "Local Name": "Sea star",
+          "DNA Seq": "CCGAT",
+          "Evolution History": "Echinoderm evolution",
+          "Special Feature": "Can regenerate limbs",
+        },
+      ];
+
+      /**
+       * This is the corrected identify function.
+       * It searches the 'organisms' array instead of checking for just one hardcoded value.
+       */
+      function identify() {
+        const input = document
+          .getElementById("dnaInput")
+          .value.trim()
+          .toUpperCase();
+        const outputDiv = document.getElementById("output");
+        let resultText = "No match found. Try another DNA sequence.";
+
+        // Check if the input is a 5-letter sequence
+        if (input.length === 5) {
+          // Find the organism in the array that matches the input sequence
+          const foundOrganism = organisms.find(
+            (org) => org["DNA Seq"].toUpperCase() === input
+          );
+
+          // If an organism is found, format all its details for display
+          if (foundOrganism) {
+            resultText =
+              `Species Name: ${foundOrganism["Species Name"]}\n` +
+              `Scientific Name: ${foundOrganism["Scientific Name"]}\n` +
+              `Local Name: ${foundOrganism["Local Name"]}\n` +
+              `DNA Sequence: ${foundOrganism["DNA Seq"]}\n` +
+              `Evolution History: ${foundOrganism["Evolution History"]}\n` +
+              `Special Feature: ${foundOrganism["Special Feature"]}`;
+          }
+        } else if (input.length > 0) {
+          resultText = "Please enter a valid 5-letter sequence.";
+        }
+
+        // Update the results div with the outcome
+        outputDiv.textContent = resultText;
+      }
+
+      // Placeholder function for the file search button
+      function searchByFile() {
+        document.getElementById("output").textContent =
+          "File search not yet implemented.";
+      }
+    </script>
+  </body>
+</html>

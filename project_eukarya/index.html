@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ocean DNA Identifier</title>
+    <style>
+      /* Aquatic Background with Gradient Animation */
+      body {
+        margin: 0;
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: linear-gradient(135deg, #0096c7, #00b4d8, #023e8a);
+        background-size: 400% 400%;
+        animation: gradientShift 12s ease infinite;
+        font-family: "Poppins", sans-serif;
+        color: #fff;
+        overflow: hidden;
+      }
+
+      @keyframes gradientShift {
+        0% {
+          background-position: 0% 50%;
+        }
+        50% {
+          background-position: 100% 50%;
+        }
+        100% {
+          background-position: 0% 50%;
+        }
+      }
+
+      /* Main Container */
+      .container {
+        text-align: center;
+        background: rgba(255, 255, 255, 0.15);
+        padding: 2rem;
+        border-radius: 15px;
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+        width: 400px;
+        z-index: 2;
+        position: relative;
+      }
+
+      h1 {
+        margin-bottom: 0.5rem;
+        font-size: 1.8rem;
+      }
+
+      p {
+        font-size: 0.95rem;
+        margin-bottom: 1rem;
+      }
+
+      input {
+        padding: 0.6rem;
+        border-radius: 10px;
+        border: none;
+        outline: none;
+        font-size: 1rem;
+        text-align: center;
+        width: 160px;
+      }
+
+      button {
+        padding: 0.6rem 1rem;
+        margin: 0.5rem;
+        border: none;
+        border-radius: 10px;
+        background: #0077b6;
+        color: white;
+        font-weight: 600;
+        cursor: pointer;
+        transition: background 0.3s;
+      }
+
+      button:hover {
+        background: #023e8a;
+      }
+
+      .results {
+        margin-top: 1.5rem;
+        background: rgba(255, 255, 255, 0.2);
+        padding: 1rem;
+        border-radius: 10px;
+        text-align: left;
+        white-space: pre-line;
+        font-size: 0.9rem;
+        min-height: 80px;
+      }
+
+      /* Waves */
+      .ocean {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        height: 120px;
+        overflow: hidden;
+        z-index: 1;
+      }
+
+      .wave {
+        background: rgba(255, 255, 255, 0.3);
+        border-radius: 1000% 1000% 0 0;
+        position: absolute;
+        width: 200%;
+        height: 100%;
+        animation: wave 8s linear infinite;
+        bottom: 0;
+      }
+
+      .wave:nth-child(2) {
+        background: rgba(255, 255, 255, 0.5);
+        animation: wave 12s linear infinite;
+        bottom: 10px;
+      }
+
+      @keyframes wave {
+        0% {
+          transform: translateX(0);
+        }
+        100% {
+          transform: translateX(-50%);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h1>Ocean DNA Identifier</h1>
+      <p>Enter DNA Sequence (5 letters):</p>
+      <input type="text" id="dnaInput" maxlength="5" placeholder="e.g. CACGT" />
+      <br />
+      <button onclick="identify()">Identify</button>
+      <button onclick="searchByFile()">Search by File</button>
+
+      <div class="results" id="output">
+        <!-- Results will appear here -->
+      </div>
+    </div>
+
+    <!-- Waves -->
+    <div class="ocean">
+      <div class="wave"></div>
+      <div class="wave"></div>
+    </div>
+
+    <script>
+      function identify() {
+        const input = document
+          .getElementById("dnaInput")
+          .value.trim()
+          .toUpperCase();
+        let result = "";
+
+        if (input === "CACGT") {
+          result = `Species Name: Giant Squid
+Scientific Name: Architeuthis dux
+Local Name: Deep squid
+DNA Sequence: CACGT
+Evolution History: Deep-sea cephalopod evolution
+Special Feature: Huge size, deep-sea hunting`;
+        } else {
+          result = "No match found. Try another DNA sequence.";
+        }
+
+        document.getElementById("output").textContent = result;
+      }
+
+      function searchByFile() {
+        document.getElementById("output").textContent =
+          "File search not yet implemented.";
+      }
+    </script>
+  </body>
+</html>
